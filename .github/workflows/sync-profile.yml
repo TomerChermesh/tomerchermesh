@@ -1,0 +1,54 @@
+name: Sync profile
+
+# Rebuilds the README's Claude Skills, Projects and Toolbox sections from their sources of truth:
+#   - TomerChermesh/portfolio     (the site's Toolbox and Projects)
+#   - TomerChermesh/claude-skills (the marketplace catalog)
+# Runs daily, whenever profile.json or the generator changes, and on demand (Actions → Sync profile → Run workflow).
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - profile.json
+      - scripts/**
+      - .github/workflows/sync-profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-profile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: TomerChermesh/portfolio
+          path: _sources/portfolio
+
+      - uses: actions/checkout@v4
+        with:
+          repository: TomerChermesh/claude-skills
+          path: _sources/claude-skills
+
+      - name: Build README and artwork
+        run: python3 scripts/build_profile.py --portfolio _sources/portfolio --skills _sources/claude-skills
+
+      - name: Commit if anything changed
+        run: |
+          git add README.md assets
+          if git diff --cached --quiet; then
+            echo "Profile already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "sync profile from portfolio and claude-skills"
+          git push
