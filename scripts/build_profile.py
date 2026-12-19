@@ -2,10 +2,11 @@
 """Builds the GitHub profile README and its artwork.
 
 Sources of truth (nothing here is maintained by hand except profile.json):
-  - Toolbox and Projects: the portfolio site's code (TomerChermesh/portfolio)
+  - Toolbox, Projects and the header's icons: the portfolio site's code (TomerChermesh/portfolio)
+  - Icon shapes: the @mui/icons-material package the site uses
   - Claude Skills:        the marketplace catalog (TomerChermesh/claude-skills)
 
-Usage: python3 scripts/build_profile.py --portfolio PATH --skills PATH
+Usage: python3 scripts/build_profile.py --portfolio PATH --skills PATH --icons PATH/node_modules/@mui/icons-material
 The README keeps any text outside the <!-- X:START --> / <!-- X:END --> markers.
 """
 import argparse
@@ -38,18 +39,28 @@ BG_DEFS = '''<radialGradient id="bg" cx="50%" cy="0%" r="110%">
     <stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#020617"/>
   </radialGradient>'''
 
-# Material icons (Apache-2.0), 24x24 viewBox; the same set the site uses for its home bubbles
-ICONS = {
-    'person': 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88C7.55 15.8 9.68 15 12 15s4.45.8 6.14 2.12C16.43 19.18 14.03 20 12 20z',
-    'puzzle': 'M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z',
-    'folder': 'M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-2.06 11L15 15.28 12.06 17l.78-3.33-2.59-2.24 3.41-.29L15 8l1.34 3.14 3.41.29-2.59 2.24.78 3.33z',
-    'tools': 'M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z',
-    'school': 'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z',
-    'work': 'M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z',
-    'spark': 'm19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z',
-    'code': 'M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z',
-    'link': 'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z',
-}
+ICONS_DIR: Path = Path()  # set from --icons
+
+
+def mui_icon(icons_dir: Path, name: str) -> str:
+    """SVG elements of a Material icon, read from the installed @mui/icons-material package (24x24 viewBox)."""
+    src_file = icons_dir / f'{name}.js'
+    if not src_file.is_file():
+        die(f'Icon {name} not found in {icons_dir}')
+    src = src_file.read_text()
+    body = src[src.index('_default'):]
+    out = []
+    for tag, attrs in re.findall(r'jsx\)\("(path|circle|rect|ellipse)",\s*\{(.*?)\}', body, re.S):
+        pairs = ' '.join(f'{k}="{v}"' for k, v in re.findall(r'(\w+):\s*"([^"]*)"', attrs) if k in ('d', 'cx', 'cy', 'r', 'x', 'y', 'width', 'height', 'rx', 'ry', 'opacity'))
+        out.append(f'<{tag} {pairs}/>')
+    if not out:
+        die(f'Could not read the shape of icon {name}')
+    return ''.join(out)
+
+
+def place_icon(svg_elements: str, cx: float, cy: float, size: float, fill: str) -> str:
+    s = size / 24
+    return f'<g fill="{fill}" transform="translate({cx - size / 2:.1f} {cy - size / 2:.1f}) scale({s:.4f})">{svg_elements}</g>'
 
 
 def die(msg: str) -> None:
@@ -61,26 +72,22 @@ def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def icon(name: str, cx: float, cy: float, size: float, fill: str = '#cbd5e1') -> str:
-    s = size / 24
-    return f'<path d="{ICONS[name]}" fill="{fill}" transform="translate({cx - size / 2:.1f} {cy - size / 2:.1f}) scale({s:.4f})"/>'
-
-
 def embed(svg_path: Path, x: float, y: float, size: float) -> str:
     """Inline a logo SVG as a data URI, so it renders inside an <img> on GitHub."""
     data = base64.b64encode(svg_path.read_bytes()).decode()
     return f'<image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" href="data:image/svg+xml;base64,{data}" preserveAspectRatio="xMidYMid meet"/>'
 
 
-def text_width(text: str, size: float) -> float:
-    return len(text) * size * 0.56
+def text_width(text: str, size: float, factor: float = 0.56) -> float:
+    """Rough width of system-ui text. 0.56 is safe for short labels; 0.5 fits mixed-case sentences."""
+    return len(text) * size * factor
 
 
-def wrap(text: str, size: float, width: float) -> list[str]:
+def wrap(text: str, size: float, width: float, factor: float = 0.56) -> list[str]:
     lines, line = [], ''
     for word in text.split():
         candidate = f'{line} {word}'.strip()
-        if text_width(candidate, size) > width and line:
+        if text_width(candidate, size, factor) > width and line:
             lines.append(line)
             line = word
         else:
@@ -93,6 +100,20 @@ def wrap(text: str, size: float, width: float) -> list[str]:
 def import_map(source: str, base: Path) -> dict[str, Path]:
     """`import X from '../assets/a.svg'` -> {X: path}"""
     return {m[0]: (base / m[1]).resolve() for m in re.findall(r"import\s+(\w+)\s+from\s+'([^']+\.svg)'", source)}
+
+
+def read_home_icons(portfolio: Path, icons_dir: Path) -> tuple[str, list[str]]:
+    """The exact icons of the site's home orbit, in the site's order, plus its center icon."""
+    home = (portfolio / 'src/components/HomeBubbleGraph.tsx').read_text()
+    graph = (portfolio / 'src/components/BubbleGraph.tsx').read_text()
+    imports = dict(re.findall(r"import\s+(\w+)\s+from\s+'@mui/icons-material/(\w+)'", home))
+    order = re.findall(r"icon:\s*<(\w+)", home)
+    if not order or any(c not in imports for c in order):
+        die('Could not read the home bubble icons from HomeBubbleGraph.tsx')
+    center = re.search(r"import\s+\w+\s+from\s+'@mui/icons-material/(\w+)'", graph)
+    if not center:
+        die('Could not read the center icon from BubbleGraph.tsx')
+    return mui_icon(icons_dir, center.group(1)), [mui_icon(icons_dir, imports[c]) for c in order]
 
 
 def read_toolbox(portfolio: Path) -> list[dict]:
@@ -165,21 +186,22 @@ def svg_open(w: int, h: int, label: str) -> list[str]:
             f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="22" fill="none" stroke="rgba(148,163,184,0.25)"/>']
 
 
-def render_header(cfg: dict) -> None:
+def render_header(cfg: dict, center_icon: str, ring_icons: list[str]) -> None:
+    """Banner with the same orbit as the site's home page: same icons, same order, same starting angle."""
     W, H = 1280, 360
-    cx, cy, R = 1010, 180, 120
+    cx, cy, R = 1010, 180, 122
     out = svg_open(W, H, f"{cfg['name']}, {cfg['headline'].title()}")
     out += [f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="rgba(37,99,235,0.18)" stroke-dasharray="3 7"/>',
             f'<circle cx="{cx}" cy="{cy}" r="100" fill="url(#glow)"/>',
             f'<circle cx="{cx}" cy="{cy}" r="64" fill="#020617" stroke="rgba(96,165,250,0.9)"/>',
             f'<circle cx="{cx}" cy="{cy}" r="48" fill="url(#ring)"/>',
             f'<circle cx="{cx}" cy="{cy}" r="43" fill="url(#core)"/>',
-            icon('person', cx, cy, 52, '#e5e7eb')]
-    ring = ['puzzle', 'code', 'folder', 'tools', 'school', 'work', 'spark', 'link']
-    for i, name in enumerate(ring):
-        a = 2 * math.pi * i / len(ring) - math.pi / 2
+            place_icon(center_icon, cx, cy, 56, '#e5e7eb')]
+    for i, shape in enumerate(ring_icons):
+        a = 2 * math.pi * i / len(ring_icons) - math.pi / 2  # same formula as BubbleGraph.tsx
         x, y = cx + R * math.cos(a), cy + R * math.sin(a)
-        out += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="27" fill="#020617" stroke="rgba(37,99,235,0.7)"/>', icon(name, x, y, 22)]
+        out += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="26" fill="#020617" stroke="rgba(37,99,235,0.7)"/>',
+                place_icon(shape, x, y, 22, '#cbd5e1')]
     out += [f'<text x="80" y="120" font-family="{FONT}" font-size="18" fill="#60a5fa" letter-spacing="3" font-weight="600">{esc(cfg["headline"])}</text>',
             f'<text x="78" y="190" font-family="{FONT}" font-size="66" font-weight="700" fill="#f1f5f9">{esc(cfg["name"])}</text>',
             f'<text x="80" y="236" font-family="{FONT}" font-size="22" fill="#9ca3af">{esc(cfg["tagline"])}</text>',
@@ -245,13 +267,13 @@ def render_project_card(p: dict) -> str:
     host = urlparse(p['url']).netloc.replace('www.', '') + urlparse(p['url']).path.rstrip('/')
     out.append(f'<text x="124" y="{54 if p["description"] else 62}" font-family="{FONT}" font-size="22" font-weight="700" fill="#e5e7eb">{esc(p["label"])}</text>')
     y = 80
-    lines = wrap(p['description'], 15, W - 150)
+    lines = wrap(p['description'], 15, W - 150, factor=0.5)
     if len(lines) > 1:
         lines = [lines[0].rstrip('.,') + '…']
     for line in lines:
         out.append(f'<text x="124" y="{y}" font-family="{FONT}" font-size="15" fill="#cbd5e1">{esc(line)}</text>')
         y += 22
-    out += [icon('link', 132, (102 if p['description'] else 88) - 5, 15, '#60a5fa'),
+    out += [place_icon(mui_icon(ICONS_DIR, 'Link'), 132, (102 if p['description'] else 88) - 5, 16, '#60a5fa'),
             f'<text x="146" y="{102 if p["description"] else 88}" font-family="{MONO}" font-size="13" fill="#60a5fa">{esc(host)}</text>',
             '</svg>']
     name = f"projects/{p['id']}.svg"
@@ -274,6 +296,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('--portfolio', required=True, type=Path)
     ap.add_argument('--skills', required=True, type=Path)
+    ap.add_argument('--icons', required=True, type=Path, help='path to node_modules/@mui/icons-material')
     args = ap.parse_args()
 
     cfg = json.loads((ROOT / 'profile.json').read_text())
@@ -287,7 +310,10 @@ def main() -> None:
     for old in (ASSETS / 'projects').glob('*.svg'):
         old.unlink()
 
-    render_header(cfg)
+    global ICONS_DIR
+    ICONS_DIR = args.icons
+    center_icon, ring_icons = read_home_icons(args.portfolio, args.icons)
+    render_header(cfg, center_icon, ring_icons)
     render_toolbox(toolbox)
 
     links = '\n'.join(
