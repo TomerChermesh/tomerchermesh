@@ -1,6 +1,6 @@
 name: Sync profile
 
-# Rebuilds the README's Claude Skills, Projects and Toolbox sections from their sources of truth:
+# Rebuilds the README's header, Claude Skills, Projects and Toolbox from their sources of truth:
 #   - TomerChermesh/portfolio     (the site's Toolbox and Projects)
 #   - TomerChermesh/claude-skills (the marketplace catalog)
 # Runs daily, whenever profile.json or the generator changes, and on demand (Actions → Sync profile → Run workflow).
@@ -38,8 +38,17 @@ jobs:
           repository: TomerChermesh/claude-skills
           path: _sources/claude-skills
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The header draws the site's own Material icons, so install the exact package version the site uses
+      - name: Install the site's icon package
+        working-directory: _sources/portfolio
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
       - name: Build README and artwork
-        run: python3 scripts/build_profile.py --portfolio _sources/portfolio --skills _sources/claude-skills
+        run: python3 scripts/build_profile.py --portfolio _sources/portfolio --skills _sources/claude-skills --icons _sources/portfolio/node_modules/@mui/icons-material
 
       - name: Commit if anything changed
         run: |

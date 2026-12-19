@@ -30,11 +30,11 @@
     }
   ],
   "project_descriptions": {
-    "fpl": "",
+    "fpl": "Insights into your FPL mini-leagues",
     "tictactoe": "Tic Tac Toe with an AI mode",
-    "centriq": "",
-    "stadiumap": "World football explorer",
-    "balloan": "",
+    "centriq": "Platform for managing calls, tasks and tags",
+    "stadiumap": "Football stadiums passport",
+    "balloan": "Compare personal and balloon loan offers",
     "claude-skills": "Plugin marketplace of Claude skills"
   }
 }
