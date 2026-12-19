@@ -1,0 +1,40 @@
+{
+  "name": "Tomer Chermesh",
+  "headline": "FULL-STACK DEVELOPER & PRODUCT BUILDER",
+  "tagline": "Building web products, data tools and AI agents · Israel",
+  "links": [
+    {
+      "label": "tomerchermesh.com",
+      "url": "https://tomerchermesh.com",
+      "primary": true
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/tomerchermesh"
+    },
+    {
+      "label": "X",
+      "url": "https://twitter.com/tomerch11"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/tomerch11"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://fb.com/tomerchermesh"
+    },
+    {
+      "label": "Buy me a coffee",
+      "url": "https://buymeacoffee.com/tomerchermesh"
+    }
+  ],
+  "project_descriptions": {
+    "fpl": "",
+    "tictactoe": "Tic Tac Toe with an AI mode",
+    "centriq": "",
+    "stadiumap": "World football explorer",
+    "balloan": "",
+    "claude-skills": "Plugin marketplace of Claude skills"
+  }
+}

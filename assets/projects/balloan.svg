@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="128" viewBox="0 0 480 128" role="img" aria-label="Balloan: https://balloan.tomerchermesh.com">
+<defs><radialGradient id="bg" cx="50%" cy="0%" r="110%">
+    <stop offset="0" stop-color="#1f2933"/><stop offset="0.55" stop-color="#05070b"/><stop offset="1" stop-color="#020308"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0.55" stop-color="#3b82f6" stop-opacity="0.55"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="ring" cx="50%" cy="0%" r="100%">
+    <stop offset="0" stop-color="#2563eb" stop-opacity="0.9"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="core" cx="50%" cy="0%" r="100%">
+    <stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#020617"/>
+  </radialGradient></defs>
+<rect width="480" height="128" rx="22" fill="url(#bg)"/>
+<rect x="0.5" y="0.5" width="479" height="127" rx="22" fill="none" stroke="rgba(148,163,184,0.25)"/>
+<rect x="22" y="24" width="80" height="80" rx="16" fill="#0b1220" stroke="rgba(37,99,235,0.7)"/>
+<image x="36.0" y="38.0" width="52" height="52" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMuNSA3IDkzIDkzIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+Cgk8ZGVmcz4KCQk8bWFzayBpZD0iaGlnaGxpZ2h0Ij4KCQkJPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmZmZmZmYiLz4KCQkJPGVsbGlwc2UgY3g9IjM5IiBjeT0iMjIiIHJ4PSI1IiByeT0iNy41IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjUgMzkgMjIpIiBmaWxsPSIjMDAwMDAwIi8+CgkJPC9tYXNrPgoJPC9kZWZzPgoJPGVsbGlwc2UgY3g9IjUwIiBjeT0iMzYiIHJ4PSIyNSIgcnk9IjI5IiBmaWxsPSIjZmZmZmZmIiBtYXNrPSJ1cmwoI2hpZ2hsaWdodCkiLz4KCTxwYXRoIGQ9Ik01MCA2NCBMNDQuNSA3MiBMNTUuNSA3MiBaIiBmaWxsPSIjZmZmZmZmIi8+Cgk8cGF0aCBkPSJNNTAgNzIgQzQ2IDc5IDU0IDgzIDUwIDkwIEM0OCA5NCA0OSA5NiA0Ny41IDk4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" preserveAspectRatio="xMidYMid meet"/>
+<text x="124" y="62" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e5e7eb">Balloan</text>
+<path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="#60a5fa" transform="translate(124.5 75.5) scale(0.6250)"/>
+<text x="146" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#60a5fa">balloan.tomerchermesh.com</text>
+</svg>

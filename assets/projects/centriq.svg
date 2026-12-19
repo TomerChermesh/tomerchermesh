@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="128" viewBox="0 0 480 128" role="img" aria-label="Centriq Project: https://github.com/TomerChermesh/cytactic-project/">
+<defs><radialGradient id="bg" cx="50%" cy="0%" r="110%">
+    <stop offset="0" stop-color="#1f2933"/><stop offset="0.55" stop-color="#05070b"/><stop offset="1" stop-color="#020308"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0.55" stop-color="#3b82f6" stop-opacity="0.55"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="ring" cx="50%" cy="0%" r="100%">
+    <stop offset="0" stop-color="#2563eb" stop-opacity="0.9"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="core" cx="50%" cy="0%" r="100%">
+    <stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#020617"/>
+  </radialGradient></defs>
+<rect width="480" height="128" rx="22" fill="url(#bg)"/>
+<rect x="0.5" y="0.5" width="479" height="127" rx="22" fill="none" stroke="rgba(148,163,184,0.25)"/>
+<rect x="22" y="24" width="80" height="80" rx="16" fill="#0b1220" stroke="rgba(37,99,235,0.7)"/>
+<image x="36.0" y="38.0" width="52" height="52" href="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMTQ3IDE0NyAxMTAgMTEwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+Cgk8ZGVmcz4KCQk8aW1hZ2UgIHdpZHRoPSIyNyIgaGVpZ2h0PSIyNiIgaWQ9ImltZzEiIGhyZWY9ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBQnNBQUFBYUNBTUFBQUJ4VnRmQ0FBQUFBWE5TUjBJQjJja3Nmd0FBQU9SUVRGUkZBQUFBQUkzL0FJei9BS3IvQUlEL0FJMy9BSTMvQUl6L0FJei9BSXovQUl6L0FJci9BSTMvQUl6L0FJNy9BSTMvQUkzL0FKbi9BSTMvQUl6L0FJci9BSXovQUpuL0FJMy9BSS8vQUl6L0FJMy9BSXovQUkzL0FJNy9BSTMvQUkzL0FJci9BSXovQUl6L0FJMy9BSTcvQUl6L0FJMy9BSWovQUl6L0FJei9BSXovQUpML0FJMy9BSTMvQUl6L0FKRC9BSTMvQUkzL0FJbi9BSTMvQUkzL0FJei9BSXYvQUlEL0FJei9BSTMvQUl6L0FJNy9BUC8vQUk3L0FJMy9BSTMvQUkzL0FJdi9BSTMvQUkzL0FJei9BSXovQUlEL0FJei9BSTMvQUkvL0FJei9BSXovRmpMOUtRQUFBRXgwVWs1VEFKSG5Bd2J4LzFSa3ZkVWpZTHNrOVhJRjFQa3czZ3JPSUIvUThsTlA4NVFsZk9tWVJKN3ZEM2Izdnc1dTJaVW5WWTBOSGNud1RRU1FodGNKQVNMaC9rb3MrSCtYN2dJKzZEdU00NVl2SkxjQUFBRCtTVVJCVkhpY2RkSHZTOEpBSEFidzU4RWtHZjVnaU5CQXlSY0t3VjRVR0loZ1JCZ1UvYjhSQ0dwWWdRUUtCcjdvaFlpZ0VMRVhRa1VvR3M3TnRkdnU5cnpZN3U1ejkyWGZHeUdFNUVhY0N1TUQyNVlSbHZoRDdEZkN0RFVRLzFGYWNtVS9EcjlVbHFaVFQxdklwdlBiZWFkb1NjYjRmcERoWjlEMGhVZTdDaCtpR1g0aE96bk9mQ3Q0TzcwWTg3VmpSUzR0aEpNbkp4dVdweEs0S1pJbkhLdXRaQkVtK1M1QkxzdWgreTFuSXdiSjVPQy9od3JmQkRubHE5OERVSFUydXRIemZZZ0cxUFlMT09jTFFsWWZ1ci84NlBnSllZT1o3ZTJPOHhHeTRZclB3RVVMS3NOMUY1ZHNxdTJtQTBPOHdVRFR0KzNHUTVUZDhWNmNiZ0hnNXpOWUNCN3owd0FBQUFCSlJVNUVya0pnZ2c9PSIvPgoJPC9kZWZzPgoJPHN0eWxlPgoJCXRzcGFuIHsgd2hpdGUtc3BhY2U6cHJlIH0gCgkJLnQwIHsgZm9udC1zaXplOiAxMjBweDtmaWxsOiAjMDA4ZGZmO2ZvbnQtd2VpZ2h0OiA0MDA7Zm9udC1mYW1pbHk6ICJLYXJpbmFSZWd1bGFyIiwgIkthcmluYSIgfSAKCTwvc3R5bGU+Cgk8ZmlsdGVyIGlkPSJmMCI+CgkJPGZlRmxvb2QgZmxvb2QtY29sb3I9IiNmZmZmZmYiIGZsb29kLW9wYWNpdHk9IjEiIC8+CgkJPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbjI9IlNvdXJjZUdyYXBoaWMiLz4KCQk8ZmVDb21wb3NpdGUgaW4yPSJTb3VyY2VBbHBoYSIgb3BlcmF0b3I9ImluIiAvPgoJPC9maWx0ZXI+Cgk8ZyBpZD0iRm9sZGVyIDEiIGZpbHRlcj0idXJsKCNmMCkiPgoJCTx0ZXh0IGlkPSJDIiBzdHlsZT0idHJhbnNmb3JtOiBtYXRyaXgoMSwwLDAsMSwxNTksMjQyKSIgPgoJCQk8dHNwYW4geD0iMCIgeT0iMCIgY2xhc3M9InQwIj5DCjwvdHNwYW4+CgkJPC90ZXh0PgoJCTx1c2UgaWQ9ImkiIGhyZWY9IiNpbWcxIiB4PSIxOTciIHk9IjE4OSIvPgoJPC9nPgo8L3N2Zz4=" preserveAspectRatio="xMidYMid meet"/>
+<text x="124" y="62" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e5e7eb">Centriq Project</text>
+<path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="#60a5fa" transform="translate(124.5 75.5) scale(0.6250)"/>
+<text x="146" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#60a5fa">github.com/TomerChermesh/cytactic-project</text>
+</svg>
