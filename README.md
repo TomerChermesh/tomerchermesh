@@ -23,7 +23,7 @@
 Skills I build and use every day with Claude, published as a **plugin marketplace**. Add it once to get every skill and its updates.
 
 <p align="center">
-  <a href="https://github.com/TomerChermesh/claude-skills/tree/main/plugins/mail-polish"><img src="https://raw.githubusercontent.com/TomerChermesh/claude-skills/main/assets/mail-polish-card.svg" alt="mail-polish: Clean and organize your mailbox: rescue real mail from spam, file the inbox into a tidy folder tree, audit folders, and generate importable filters." width="620"></a><br>
+  <a href="https://github.com/TomerChermesh/claude-skills/tree/main/plugins/mail-polish"><img src="https://raw.githubusercontent.com/TomerChermesh/claude-skills/main/assets/mail-polish-card.svg" alt="mail-polish: Clean and organize your mailbox: rescue real mail from spam, file the inbox into a tidy folder tree, offer unsubscribes from marketing, audit folders and the archive, and generate importable filters." width="620"></a><br>
   <a href="https://github.com/TomerChermesh/claude-skills#install"><img src="https://raw.githubusercontent.com/TomerChermesh/claude-skills/main/assets/btn-install.svg" alt="Install via marketplace" height="42"></a>
   &nbsp;
   <a href="https://github.com/TomerChermesh/claude-skills/releases/latest"><img src="https://raw.githubusercontent.com/TomerChermesh/claude-skills/main/assets/btn-download.svg" alt="Download ZIP" height="42"></a>
@@ -31,7 +31,7 @@ Skills I build and use every day with Claude, published as a **plugin marketplac
 
 | Skill | What it does | Version | Download |
 | :- | :- | :-: | :-: |
-| [**mail-polish**](https://github.com/TomerChermesh/claude-skills/tree/main/plugins/mail-polish) | Clean and organize your mailbox: rescue real mail from spam, file the inbox into a tidy folder tree, audit folders, and generate importable filters. | `1.0.1` | [ZIP](https://github.com/TomerChermesh/claude-skills/releases/latest/download/mail-polish.zip) |
+| [**mail-polish**](https://github.com/TomerChermesh/claude-skills/tree/main/plugins/mail-polish) | Clean and organize your mailbox: rescue real mail from spam, file the inbox into a tidy folder tree, offer unsubscribes from marketing, audit folders and the archive, and generate importable filters. | `1.1.0` | [ZIP](https://github.com/TomerChermesh/claude-skills/releases/latest/download/mail-polish.zip) |
 
 In the Claude app: **Plugins → Add marketplace → `TomerChermesh/claude-skills`**. In Claude Code: `/plugin install <skill>@tomer-skills`.
 <!-- CLAUDE-SKILLS:END -->
