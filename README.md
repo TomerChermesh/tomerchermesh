@@ -40,12 +40,13 @@ In the Claude app: **Plugins → Add marketplace → `TomerChermesh/claude-skill
 ## 📁 Projects
 
 <p align="center">
-<a href="https://fpl.tomerchermesh.com"><img src="assets/projects/fpl.svg" alt="FPL Admin" width="49%"></a>
-<a href="https://github.com/TomerChermesh/tictactoe"><img src="assets/projects/tictactoe.svg" alt="TicTacToe Project" width="49%"></a>
-<a href="https://github.com/TomerChermesh/cytactic-project/"><img src="assets/projects/centriq.svg" alt="Centriq Project" width="49%"></a>
+<a href="https://onion.tomerchermesh.com"><img src="assets/projects/onion.svg" alt="Onion" width="49%"></a>
 <a href="https://stadiumap.tomerchermesh.com/"><img src="assets/projects/stadiumap.svg" alt="Stadiumap" width="49%"></a>
+<a href="https://fpl.tomerchermesh.com"><img src="assets/projects/fpl.svg" alt="FPL Admin" width="49%"></a>
+<a href="https://weirwood.tomerchermesh.com"><img src="assets/projects/weirwood.svg" alt="Weirwood" width="49%"></a>
 <a href="https://balloan.tomerchermesh.com"><img src="assets/projects/balloan.svg" alt="Balloan" width="49%"></a>
-<a href="https://github.com/TomerChermesh/claude-skills"><img src="assets/projects/claude-skills.svg" alt="Claude Skills" width="49%"></a>
+<a href="https://tomerchermesh.com/#claude-skills"><img src="assets/projects/claude-skills.svg" alt="Claude Skills" width="49%"></a>
+<a href="https://github.com/TomerChermesh/tictactoe"><img src="assets/projects/tictactoe.svg" alt="Tic Tac Toe" width="49%"></a>
 </p>
 <!-- PROJECTS:END -->
 

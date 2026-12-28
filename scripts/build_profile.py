@@ -72,10 +72,14 @@ def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def embed(svg_path: Path, x: float, y: float, size: float) -> str:
-    """Inline a logo SVG as a data URI, so it renders inside an <img> on GitHub."""
+MIME = {'.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}
+
+
+def embed(svg_path: Path, x: float, y: float, size: float, extra: str = '') -> str:
+    """Inline a logo (SVG or raster) as a data URI, so it renders inside an <img> on GitHub."""
     data = base64.b64encode(svg_path.read_bytes()).decode()
-    return f'<image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" href="data:image/svg+xml;base64,{data}" preserveAspectRatio="xMidYMid meet"/>'
+    mime = MIME.get(svg_path.suffix.lower(), 'image/svg+xml')
+    return f'<image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" href="data:{mime};base64,{data}" preserveAspectRatio="xMidYMid meet"{extra}/>'
 
 
 def text_width(text: str, size: float, factor: float = 0.56) -> float:
@@ -98,8 +102,8 @@ def wrap(text: str, size: float, width: float, factor: float = 0.56) -> list[str
 # ---------------------------------------------------------------- sources
 
 def import_map(source: str, base: Path) -> dict[str, Path]:
-    """`import X from '../assets/a.svg'` -> {X: path}"""
-    return {m[0]: (base / m[1]).resolve() for m in re.findall(r"import\s+(\w+)\s+from\s+'([^']+\.svg)'", source)}
+    """`import X from '../assets/a.svg'` -> {X: path} (also .png, .webp, .jpg)"""
+    return {m[0]: (base / m[1]).resolve() for m in re.findall(r"import\s+(\w+)\s+from\s+'([^']+\.(?:svg|png|webp|jpe?g))'", source)}
 
 
 def read_home_icons(portfolio: Path, icons_dir: Path) -> tuple[str, list[str]]:
@@ -138,27 +142,45 @@ def read_toolbox(portfolio: Path) -> list[dict]:
     return categories
 
 
-def read_projects(portfolio: Path, descriptions: dict[str, str]) -> list[dict]:
-    graph = (portfolio / 'src/components/ProjectsBubbleGraph.tsx').read_text()
+def read_projects(portfolio: Path, descriptions: dict[str, str], hidden: frozenset[str] = frozenset()) -> list[dict]:
+    """The site's Projects page, in its order, from src/constants/projects.ts"""
+    src_path = portfolio / 'src/constants/projects.ts'
+    source = src_path.read_text()
     links = dict(re.findall(r"export const (\w+): string = '([^']+)'", (portfolio / 'src/constants/links.ts').read_text()))
-    logo_files = import_map(graph, portfolio / 'src/components')
+    logo_files = import_map(source, src_path.parent)
+    body = source[source.index('export const PROJECTS'):]
+
+    def value(block: str, key: str) -> str | None:
+        m = re.search(rf"\n\s*{key}:\s*(?:'((?:[^'\\]|\\.)*)'|(\w+))", block)
+        if not m:
+            return None
+        if m.group(1) is not None:
+            return m.group(1).replace("\\'", "'")
+        return links.get(m.group(2))
+
     projects = []
-    for block in re.findall(r"\{\s*id:\s*'[^']+',.*?openExternal\(\w+\).*?\}", graph, re.S):
-        pid = re.search(r"id:\s*'([^']+)'", block).group(1)
-        var = re.search(r"src=\{(\w+)\}", block)
-        label = re.search(r"label:\s*'([^']+)'", block)
-        link = re.search(r"openExternal\((\w+)\)", block)
-        if not (var and label and link) or link.group(1) not in links:
-            die(f'Could not read project {pid!r} from ProjectsBubbleGraph.tsx')
+    for block in ("\n" + b for b in re.split(r"\n    \{\n", body)[1:]):
+        pid, name = value(block, 'id'), value(block, 'name')
+        icon = re.search(r"\n\s*icon:\s*(\w+)", block)
+        url, repo = value(block, 'url'), value(block, 'repo')
+        if not (pid and name and icon and icon.group(1) in logo_files and (url or repo)):
+            die(f'Could not read a project from projects.ts near {block[:40]!r} — did its format change?')
+        link = url or repo
+        if link.startswith('/'):
+            link = 'https://tomerchermesh.com' + link
+        full = value(block, 'description') or ''
+        if pid in hidden:
+            continue
         projects.append({
             'id': pid,
-            'label': label.group(1),
-            'url': links[link.group(1)],
-            'logo': logo_files[var.group(1)],
-            'description': descriptions.get(pid, ''),
+            'label': name,
+            'url': link,
+            'logo': logo_files[icon.group(1)],
+            'tile': 'iconIsTile: true' in block,
+            'description': descriptions.get(pid) or full.split('. ')[0].rstrip('.'),
         })
     if not projects:
-        die('No projects found in ProjectsBubbleGraph.tsx')
+        die('No projects found in projects.ts')
     return projects
 
 
@@ -262,8 +284,14 @@ def render_toolbox(categories: list[dict]) -> None:
 def render_project_card(p: dict) -> str:
     W, H = 480, 128
     out = svg_open(W, H, f"{p['label']}: {p['description'] or p['url']}")
-    out += [f'<rect x="22" y="24" width="80" height="80" rx="16" fill="#0b1220" stroke="rgba(37,99,235,0.7)"/>',
-            embed(p['logo'], 36, 38, 52)]
+    if p.get('tile'):
+        # A real app icon: shown whole, with rounded corners like on a phone
+        out += [f'<clipPath id="tile-{p["id"]}"><rect x="22" y="24" width="80" height="80" rx="18"/></clipPath>',
+                embed(p['logo'], 22, 24, 80, f' clip-path="url(#tile-{p["id"]})"'),
+                '<rect x="22" y="24" width="80" height="80" rx="18" fill="none" stroke="rgba(148,163,184,0.35)"/>']
+    else:
+        out += [f'<rect x="22" y="24" width="80" height="80" rx="16" fill="#0b1220" stroke="rgba(37,99,235,0.7)"/>',
+                embed(p['logo'], 36, 38, 52)]
     host = urlparse(p['url']).netloc.replace('www.', '') + urlparse(p['url']).path.rstrip('/')
     out.append(f'<text x="124" y="{54 if p["description"] else 62}" font-family="{FONT}" font-size="22" font-weight="700" fill="#e5e7eb">{esc(p["label"])}</text>')
     y = 80
@@ -301,7 +329,7 @@ def main() -> None:
 
     cfg = json.loads((ROOT / 'profile.json').read_text())
     toolbox = read_toolbox(args.portfolio)
-    projects = read_projects(args.portfolio, cfg.get('project_descriptions', {}))
+    projects = read_projects(args.portfolio, cfg.get('project_descriptions', {}), frozenset(cfg.get('hidden_projects', [])))
     skills = read_claude_skills(args.skills)
 
     (ASSETS / 'projects').mkdir(parents=True, exist_ok=True)
