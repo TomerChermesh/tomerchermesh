@@ -142,7 +142,7 @@ def read_toolbox(portfolio: Path) -> list[dict]:
     return categories
 
 
-def read_projects(portfolio: Path, descriptions: dict[str, str]) -> list[dict]:
+def read_projects(portfolio: Path, descriptions: dict[str, str], hidden: frozenset[str] = frozenset()) -> list[dict]:
     """The site's Projects page, in its order, from src/constants/projects.ts"""
     src_path = portfolio / 'src/constants/projects.ts'
     source = src_path.read_text()
@@ -169,6 +169,8 @@ def read_projects(portfolio: Path, descriptions: dict[str, str]) -> list[dict]:
         if link.startswith('/'):
             link = 'https://tomerchermesh.com' + link
         full = value(block, 'description') or ''
+        if pid in hidden:
+            continue
         projects.append({
             'id': pid,
             'label': name,
@@ -327,7 +329,7 @@ def main() -> None:
 
     cfg = json.loads((ROOT / 'profile.json').read_text())
     toolbox = read_toolbox(args.portfolio)
-    projects = read_projects(args.portfolio, cfg.get('project_descriptions', {}))
+    projects = read_projects(args.portfolio, cfg.get('project_descriptions', {}), frozenset(cfg.get('hidden_projects', [])))
     skills = read_claude_skills(args.skills)
 
     (ASSETS / 'projects').mkdir(parents=True, exist_ok=True)

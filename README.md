@@ -47,7 +47,6 @@ In the Claude app: **Plugins → Add marketplace → `TomerChermesh/claude-skill
 <a href="https://balloan.tomerchermesh.com"><img src="assets/projects/balloan.svg" alt="Balloan" width="49%"></a>
 <a href="https://tomerchermesh.com/#claude-skills"><img src="assets/projects/claude-skills.svg" alt="Claude Skills" width="49%"></a>
 <a href="https://github.com/TomerChermesh/tictactoe"><img src="assets/projects/tictactoe.svg" alt="Tic Tac Toe" width="49%"></a>
-<a href="https://github.com/TomerChermesh/cytactic-project/"><img src="assets/projects/centriq.svg" alt="Centriq" width="49%"></a>
 </p>
 <!-- PROJECTS:END -->
 
