@@ -40,6 +40,7 @@ In the Claude app: **Plugins → Add marketplace → `TomerChermesh/claude-skill
 ## 📁 Projects
 
 <p align="center">
+<a href="https://roof.tomerchermesh.com"><img src="assets/projects/roof.svg" alt="Roof" width="49%"></a>
 <a href="https://onion.tomerchermesh.com"><img src="assets/projects/onion.svg" alt="Onion" width="49%"></a>
 <a href="https://stadiumap.tomerchermesh.com/"><img src="assets/projects/stadiumap.svg" alt="Stadiumap" width="49%"></a>
 <a href="https://fpl.tomerchermesh.com"><img src="assets/projects/fpl.svg" alt="FPL Admin" width="49%"></a>
